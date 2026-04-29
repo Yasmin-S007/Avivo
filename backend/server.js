@@ -19,6 +19,19 @@ app.get('/', (req, res) => {
     res.send('User Management API is running...');
 });
 
+const db = require('./config/db');
+
+// Check database connection
+db.getConnection()
+    .then(connection => {
+        console.log('Database connected successfully.');
+        connection.release();
+    })
+    .catch(err => {
+        console.error('Database connection failed:', err.message);
+    });
+
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
+

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
     VStack,
     Container,
@@ -31,7 +31,7 @@ const UserListPage = () => {
     const [error, setError] = useState(null);
     const toast = useToast();
 
-    const loadUsers = async () => {
+    const loadUsers = useCallback(async () => {
         setLoading(true);
         setError(null);
         try {
@@ -50,11 +50,11 @@ const UserListPage = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [toast]);
 
     useEffect(() => {
         loadUsers();
-    }, []);
+    }, [loadUsers]);
 
     const handleDelete = (id) => {
         setUsers(users.filter(user => user.id !== id));
